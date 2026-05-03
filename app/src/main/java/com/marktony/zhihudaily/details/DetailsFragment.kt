@@ -126,6 +126,14 @@ class DetailsFragment : Fragment(), DetailsContract.View {
 
             }
         }
+
+        button_retry.setOnClickListener {
+            when {
+                mType === ContentType.TYPE_ZHIHU_DAILY -> mPresenter.loadZhihuDailyContent(mId)
+                mType === ContentType.TYPE_DOUBAN_MOMENT -> mPresenter.loadDoubanContent(mId)
+                else -> mPresenter.loadGuokrHandpickContent(mId)
+            }
+        }
     }
 
     override fun onResume() {
@@ -193,11 +201,28 @@ class DetailsFragment : Fragment(), DetailsContract.View {
         return super.onOptionsItemSelected(item)
     }
 
+    override fun setLoadingIndicator(active: Boolean) {
+        progress_bar.visibility = if (active) View.VISIBLE else View.GONE
+        error_view.visibility = View.GONE
+        if (active) {
+            nested_scroll_view.visibility = View.GONE
+        }
+    }
+
+    override fun showLoadingError() {
+        progress_bar.visibility = View.GONE
+        nested_scroll_view.visibility = View.GONE
+        error_view.visibility = View.VISIBLE
+    }
+
     override fun showMessage(stringRes: Int) {
         Toast.makeText(context, stringRes, Toast.LENGTH_SHORT).show()
     }
 
     override fun showZhihuDailyContent(content: ZhihuDailyContent) {
+        nested_scroll_view.visibility = View.VISIBLE
+        error_view.visibility = View.GONE
+        progress_bar.visibility = View.GONE
 
         var result = content.body
         result = result.replace("<div class=\"img-place-holder\">", "")
@@ -223,10 +248,12 @@ class DetailsFragment : Fragment(), DetailsContract.View {
         web_view.loadDataWithBaseURL("x-data://base", result, "text/html", "utf-8", null)
 
         image_view.loadImage(content.image)
-
     }
 
     override fun showDoubanMomentContent(content: DoubanMomentContent, list: List<DoubanMomentNewsThumbs>?) {
+        nested_scroll_view.visibility = View.VISIBLE
+        error_view.visibility = View.GONE
+        progress_bar.visibility = View.GONE
 
         val css: String
         var body = content.content
@@ -258,6 +285,9 @@ class DetailsFragment : Fragment(), DetailsContract.View {
     }
 
     override fun showGuokrHandpickContent(content: GuokrHandpickContentResult) {
+        nested_scroll_view.visibility = View.VISIBLE
+        error_view.visibility = View.GONE
+        progress_bar.visibility = View.GONE
 
         image_view.loadImage(content.imageInfo.url)
 

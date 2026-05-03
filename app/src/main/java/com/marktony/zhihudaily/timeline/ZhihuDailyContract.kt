@@ -36,6 +36,8 @@ interface ZhihuDailyContract {
 
         fun showResult(list: MutableList<ZhihuDailyNewsQuestion>)
 
+        fun showLoadingError()
+
     }
 
     interface Presenter : BasePresenter {

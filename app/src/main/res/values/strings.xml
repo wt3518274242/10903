@@ -30,6 +30,8 @@
     <string name="positive">OK</string>
     <string name="negative">Cancel</string>
     <string name="something_wrong">Something wrong…</string>
+    <string name="retry">Retry</string>
+    <string name="loading">Loading…</string>
     <!-- general end -->
 
     <!-- timeline -->
@@ -39,6 +41,8 @@
 
     <!-- favorites -->
     <string name="no_favorites">NO FAVORITES</string>
+    <string name="empty_favorites_title">No favorites yet</string>
+    <string name="empty_favorites_hint">Start exploring and save articles you love!</string>
     <!-- favorites end -->
 
     <!--info fragment-->

@@ -53,11 +53,17 @@ class FavoritesPresenter(
         val guokrResult = mGuokrRepository.getFavorites()
 
         if (mView.isActive) {
+            val hasError = zhihuResult is Result.Error || doubanResult is Result.Error || guokrResult is Result.Error
+
             mView.showFavorites(
                     (zhihuResult as? Result.Success)?.data?.toMutableList() ?: mutableListOf(),
                     (doubanResult as? Result.Success)?.data?.toMutableList() ?: mutableListOf(),
                     (guokrResult as? Result.Success)?.data?.toMutableList() ?: mutableListOf())
             mView.setLoadingIndicator(false)
+
+            if (hasError) {
+                mView.showLoadingError()
+            }
         }
     }
 }

@@ -36,6 +36,8 @@ interface GuokrHandpickContract {
 
         fun showResult(list: MutableList<GuokrHandpickNewsResult>)
 
+        fun showLoadingError()
+
     }
 
     interface Presenter : BasePresenter {

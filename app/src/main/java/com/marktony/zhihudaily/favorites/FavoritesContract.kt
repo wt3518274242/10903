@@ -36,6 +36,8 @@ interface FavoritesContract {
 
         fun setLoadingIndicator(active: Boolean)
 
+        fun showLoadingError()
+
         fun showFavorites(zhihuList: MutableList<ZhihuDailyNewsQuestion>,
                           doubanList: MutableList<DoubanMomentNewsPosts>,
                           guokrList: MutableList<GuokrHandpickNewsResult>)

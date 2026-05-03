@@ -36,6 +36,8 @@ interface DoubanMomentContract {
 
         fun showResult(list: MutableList<DoubanMomentNewsPosts>)
 
+        fun showLoadingError()
+
     }
 
     interface Presenter : BasePresenter {
