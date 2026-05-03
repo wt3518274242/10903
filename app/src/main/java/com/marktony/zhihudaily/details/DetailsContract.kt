@@ -33,6 +33,10 @@ interface DetailsContract {
 
         val isActive: Boolean
 
+        fun setLoadingIndicator(active: Boolean)
+
+        fun showLoadingError()
+
         fun showMessage(@StringRes stringRes: Int)
 
         fun showZhihuDailyContent(content: ZhihuDailyContent)

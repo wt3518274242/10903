@@ -67,6 +67,8 @@ class DetailsFragment : Fragment(), DetailsContract.View {
         var REQUEST_COPY_LINK = 1
         var REQUEST_OPEN_WITH_BROWSER = 2
 
+        private const val KEY_SAVED_FAVORITE = "KEY_SAVED_FAVORITE"
+
         fun newInstance(): DetailsFragment = DetailsFragment()
 
     }
@@ -78,8 +80,17 @@ class DetailsFragment : Fragment(), DetailsContract.View {
             mType = getSerializableExtra(DetailsActivity.KEY_ARTICLE_TYPE) as ContentType
             mTitle = getStringExtra(DetailsActivity.KEY_ARTICLE_TITLE)
             mIsNightMode = PreferenceManager.getDefaultSharedPreferences(context).getBoolean(KEY_NIGHT_MODE, false)
-            mIsFavorite = getBooleanExtra(DetailsActivity.KEY_ARTICLE_IS_FAVORITE, false)
+            if (savedInstanceState != null) {
+                mIsFavorite = savedInstanceState.getBoolean(KEY_SAVED_FAVORITE, false)
+            } else {
+                mIsFavorite = getBooleanExtra(DetailsActivity.KEY_ARTICLE_IS_FAVORITE, false)
+            }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_SAVED_FAVORITE, mIsFavorite)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -124,6 +135,14 @@ class DetailsFragment : Fragment(), DetailsContract.View {
                     return true
                 }
 
+            }
+        }
+
+        button_retry.setOnClickListener {
+            when {
+                mType === ContentType.TYPE_ZHIHU_DAILY -> mPresenter.loadZhihuDailyContent(mId)
+                mType === ContentType.TYPE_DOUBAN_MOMENT -> mPresenter.loadDoubanContent(mId)
+                else -> mPresenter.loadGuokrHandpickContent(mId)
             }
         }
     }
@@ -193,11 +212,28 @@ class DetailsFragment : Fragment(), DetailsContract.View {
         return super.onOptionsItemSelected(item)
     }
 
+    override fun setLoadingIndicator(active: Boolean) {
+        progress_bar.visibility = if (active) View.VISIBLE else View.GONE
+        error_view.visibility = View.GONE
+        if (active) {
+            nested_scroll_view.visibility = View.GONE
+        }
+    }
+
+    override fun showLoadingError() {
+        progress_bar.visibility = View.GONE
+        nested_scroll_view.visibility = View.GONE
+        error_view.visibility = View.VISIBLE
+    }
+
     override fun showMessage(stringRes: Int) {
         Toast.makeText(context, stringRes, Toast.LENGTH_SHORT).show()
     }
 
     override fun showZhihuDailyContent(content: ZhihuDailyContent) {
+        nested_scroll_view.visibility = View.VISIBLE
+        error_view.visibility = View.GONE
+        progress_bar.visibility = View.GONE
 
         var result = content.body
         result = result.replace("<div class=\"img-place-holder\">", "")
@@ -223,10 +259,12 @@ class DetailsFragment : Fragment(), DetailsContract.View {
         web_view.loadDataWithBaseURL("x-data://base", result, "text/html", "utf-8", null)
 
         image_view.loadImage(content.image)
-
     }
 
     override fun showDoubanMomentContent(content: DoubanMomentContent, list: List<DoubanMomentNewsThumbs>?) {
+        nested_scroll_view.visibility = View.VISIBLE
+        error_view.visibility = View.GONE
+        progress_bar.visibility = View.GONE
 
         val css: String
         var body = content.content
@@ -258,6 +296,9 @@ class DetailsFragment : Fragment(), DetailsContract.View {
     }
 
     override fun showGuokrHandpickContent(content: GuokrHandpickContentResult) {
+        nested_scroll_view.visibility = View.VISIBLE
+        error_view.visibility = View.GONE
+        progress_bar.visibility = View.GONE
 
         image_view.loadImage(content.imageInfo.url)
 
