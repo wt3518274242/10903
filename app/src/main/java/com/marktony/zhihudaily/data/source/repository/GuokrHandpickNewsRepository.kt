@@ -94,10 +94,15 @@ class GuokrHandpickNewsRepository private constructor(
     override suspend fun favoriteItem(itemId: Int, favorite: Boolean) {
         mLocalDataSource.favoriteItem(itemId, favorite)
 
-        val cachedItem = getItemWithId(itemId)
-        if (cachedItem != null) {
-            cachedItem.isFavorite = favorite
+        var cachedItem = getItemWithId(itemId)
+        if (cachedItem == null) {
+            val result = mLocalDataSource.getItem(itemId)
+            if (result is Result.Success) {
+                cachedItem = result.data
+                mCachedItems[itemId] = cachedItem
+            }
         }
+        cachedItem?.isFavorite = favorite
     }
 
     override suspend fun saveAll(list: List<GuokrHandpickNewsResult>) {

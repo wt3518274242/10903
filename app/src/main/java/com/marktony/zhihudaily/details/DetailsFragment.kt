@@ -67,6 +67,8 @@ class DetailsFragment : Fragment(), DetailsContract.View {
         var REQUEST_COPY_LINK = 1
         var REQUEST_OPEN_WITH_BROWSER = 2
 
+        private const val KEY_SAVED_FAVORITE = "KEY_SAVED_FAVORITE"
+
         fun newInstance(): DetailsFragment = DetailsFragment()
 
     }
@@ -78,8 +80,17 @@ class DetailsFragment : Fragment(), DetailsContract.View {
             mType = getSerializableExtra(DetailsActivity.KEY_ARTICLE_TYPE) as ContentType
             mTitle = getStringExtra(DetailsActivity.KEY_ARTICLE_TITLE)
             mIsNightMode = PreferenceManager.getDefaultSharedPreferences(context).getBoolean(KEY_NIGHT_MODE, false)
-            mIsFavorite = getBooleanExtra(DetailsActivity.KEY_ARTICLE_IS_FAVORITE, false)
+            if (savedInstanceState != null) {
+                mIsFavorite = savedInstanceState.getBoolean(KEY_SAVED_FAVORITE, false)
+            } else {
+                mIsFavorite = getBooleanExtra(DetailsActivity.KEY_ARTICLE_IS_FAVORITE, false)
+            }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_SAVED_FAVORITE, mIsFavorite)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
