@@ -27,6 +27,7 @@ import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import com.marktony.zhihudaily.R
 import com.marktony.zhihudaily.data.ContentType
 import com.marktony.zhihudaily.data.PostType
@@ -128,6 +129,10 @@ class ZhihuDailyFragment : Fragment(), ZhihuDailyContract.View {
         refresh_layout.post {
             refresh_layout.isRefreshing = active
         }
+    }
+
+    override fun showLoadingError() {
+        Toast.makeText(context, R.string.something_wrong, Toast.LENGTH_SHORT).show()
     }
 
     override fun showResult(list: MutableList<ZhihuDailyNewsQuestion>) {

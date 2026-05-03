@@ -85,38 +85,44 @@ class DetailsPresenter : DetailsContract.Presenter {
     }
 
     override fun loadDoubanContent(id: Int) = launchSilent(uiContext) {
+        mView.setLoadingIndicator(true)
         val result = mDoubanContentRepository?.getDoubanMomentContent(id)
         val newsResult = mDoubanNewsRepository?.getItem(id)
         if (mView.isActive) {
+            mView.setLoadingIndicator(false)
             if (result != null
                     && newsResult != null
                     && result is Result.Success
                     && newsResult is Result.Success) {
                 mView.showDoubanMomentContent(result.data, newsResult.data.thumbs)
             } else {
-                mView.showMessage(R.string.something_wrong)
+                mView.showLoadingError()
             }
         }
     }
 
     override fun loadZhihuDailyContent(id: Int) = launchSilent(uiContext) {
+        mView.setLoadingIndicator(true)
         val result = mZhihuContentRepository?.getZhihuDailyContent(id)
         if (mView.isActive) {
+            mView.setLoadingIndicator(false)
             if (result != null && result is Result.Success) {
                 mView.showZhihuDailyContent(result.data)
             } else {
-                mView.showMessage(R.string.something_wrong)
+                mView.showLoadingError()
             }
         }
     }
 
     override fun loadGuokrHandpickContent(id: Int) = launchSilent(uiContext) {
+        mView.setLoadingIndicator(true)
         val result = mGuokrContentRepository?.getGuokrHandpickContent(id)
         if (mView.isActive) {
+            mView.setLoadingIndicator(false)
             if (result != null && result is Result.Success) {
                 mView.showGuokrHandpickContent(result.data)
             } else {
-                mView.showMessage(R.string.something_wrong)
+                mView.showLoadingError()
             }
         }
     }

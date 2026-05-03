@@ -26,6 +26,7 @@ import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import com.marktony.zhihudaily.R
 import com.marktony.zhihudaily.data.ContentType
 import com.marktony.zhihudaily.data.DoubanMomentNewsPosts
@@ -59,7 +60,8 @@ class DoubanMomentFragment : Fragment(), DoubanMomentContract.View {
     private var mIsFirstLoad = true
     private var mListSize = 0
 
-    override val isActive: Boolean = isAdded && isResumed
+    override val isActive: Boolean
+        get() = isAdded && isResumed
 
     companion object {
 
@@ -91,17 +93,15 @@ class DoubanMomentFragment : Fragment(), DoubanMomentContract.View {
         mLayoutManager = LinearLayoutManager(context)
         recycler_view.layoutManager = mLayoutManager
         recycler_view.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
-
                 if (dy > 0) {
                     if (mLayoutManager.findLastCompletelyVisibleItemPosition() == mListSize - 1) {
                         loadMore()
                     }
-                    fab.hide()
+                    activity?.findViewById<android.support.design.widget.FloatingActionButton>(R.id.fab)?.hide()
                 } else {
-                    fab.show()
+                    activity?.findViewById<android.support.design.widget.FloatingActionButton>(R.id.fab)?.show()
                 }
             }
         })
@@ -126,6 +126,10 @@ class DoubanMomentFragment : Fragment(), DoubanMomentContract.View {
         refresh_layout.post {
             refresh_layout.isRefreshing = active
         }
+    }
+
+    override fun showLoadingError() {
+        Toast.makeText(context, R.string.something_wrong, Toast.LENGTH_SHORT).show()
     }
 
     override fun showResult(list: MutableList<DoubanMomentNewsPosts>) {

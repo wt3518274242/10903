@@ -48,6 +48,8 @@ class DoubanMomentPresenter(
         if (mView.isActive) {
             if (result is Result.Success) {
                 mView.showResult(result.data.toMutableList())
+            } else if (result is Result.Error) {
+                mView.showLoadingError()
             }
             mView.setLoadingIndicator(false)
         }
